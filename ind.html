@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Show / Hide Password Example</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+        
+        .field {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        input[type="password"],
+        input[type="text"] {
+            padding: 8px 10px;
+            font-size: 16px;
+        }
+        
+        button.toggle {
+            padding: 8px 10px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>পাসওয়ার্ড দেখানো/লুকানো বাটন</h3>
+
+    <div class="field">
+        <input id="passwordInput" type="password" placeholder="Password" />
+        <button id="toggleBtn" class="toggle" aria-pressed="false" onclick="togglePassword()">
+      Show
+    </button>
+    </div>
+
+    <script>
+        // outer function: togglePassword — এটাকে বাটনের onclick এ কল করা হয়েছে
+        function togglePassword() {
+            let input = document.getElementById('passwordInput');
+            let btn = document.getElementById('toggleBtn');
+
+            // inner helper function: updateButton — এটাকে আমরা outer-এর ভিতর থেকে কল করছি
+            function updateButton(isVisible) {
+                // বোতামের টেক্সট ও ARIA স্টেট আপডেট করা হচ্ছে
+                btn.innerText = isVisible ? 'Hide' : 'Show';
+                btn.setAttribute('aria-pressed', isVisible ? 'true' : 'false');
+            }
+
+            // এখন আসল টগল লজিক:
+            if (input.type === 'password') {
+                // পাসওয়ার্ড দেখাবো
+                input.type = 'text';
+                updateButton(true); // inner function কল
+            } else {
+                // পাসওয়ার্ড লুকাবো
+                input.type = 'password';
+                updateButton(false); // inner function কল
+            }
+        }
+    </script>
+
+</body>
+
+</html>
